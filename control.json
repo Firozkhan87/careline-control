@@ -1,35 +1,12 @@
-<script>
-function noticeShow(d){
-  if(document.getElementById("noticeBox")) return;
-  var bn = (typeof L !== "undefined" && L === "bn");
-  var text = (bn && d.notice_bn) ? d.notice_bn : d.notice;
-  var b = document.createElement("div");
-  b.id = "noticeBox";
-  b.style.cssText = "position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px";
-  b.innerHTML = '<div style="background:#fff;color:#222;border-radius:14px;padding:20px;max-width:320px;width:100%;text-align:center;font-family:sans-serif">' +
-    '<h3 style="margin:0 0 8px">' + (bn ? "নোটিশ" : "Notice") + '</h3>' +
-    '<p style="margin:0 0 16px;white-space:pre-line">' + text + '</p>' +
-    '<button id="noticeOk" style="background:#2F6FE4;color:#fff;border:0;padding:10px 24px;border-radius:8px">OK</button>' +
-    '</div>';
-  document.body.appendChild(b);
-  document.getElementById("noticeOk").onclick = function(){
-    try{ localStorage.setItem("noticeSeen", String(d.notice_id)); }catch(e){}
-    b.parentNode.removeChild(b);
-  };
+{
+  "on": true,
+  "msg": "",
+  "msg_bn": "",
+  "version": 1,
+  "force": false,
+  "upmsg": "Notun update eseche, download korun",
+  "url": "https://drive.google.com/uc?export=download&id=1a4MJMxsxq11RFumkwUmUojPavqfTjJPm",
+  "notice": "Notice er lekha ekhane",
+  "notice_bn": "বাংলা নোটিশ এখানে",
+  "notice_id": 1
 }
-
-function noticeCheck(){
-  fetch("https://raw.githubusercontent.com/Firozkhan87/careline-control/main/control.json?t=" + Date.now(), {cache:"no-store"})
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if(!d || !d.notice) return;
-      var seen = null;
-      try{ seen = localStorage.getItem("noticeSeen"); }catch(e){}
-      if(seen === String(d.notice_id)) return;
-      noticeShow(d);
-    })
-    .catch(function(){});
-}
-
-noticeCheck();
-</script>
