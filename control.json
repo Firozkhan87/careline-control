@@ -1,1 +1,9 @@
-{ "on": true, "msg": "", "msg_bn": "" }
+{
+  "on": true,
+  "msg": "",
+  "msg_bn": "",
+  "version": 1,
+  "force": false,
+  "upmsg": "Notun update eseche, download korun",
+  "url": "https://drive.google.com/uc?export=download&id=FILE_ID"
+}
